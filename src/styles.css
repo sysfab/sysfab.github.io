@@ -1,221 +1,294 @@
-@font-face {
-  font-family: Display;
-  src: url("./assets/dm-sans.woff2");
-  font-weight: 100 900;
-  font-display: swap;
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  color: #fafafa;
+  background: #141414;
+  -webkit-font-smoothing: antialiased;
+  --mono: Lilex, "Cascadia Mono", Consolas, monospace;
+  --transition: 220ms ease-in-out;
 }
-* {
-  box-sizing: border-box;
-}
-body,
-h1 {
-  margin: 0;
-}
-body {
-  font-family: Display, system-ui, sans-serif;
-}
+
+* { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+
 main {
   min-height: 100svh;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  animation: page-in 500ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-@keyframes page-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-a,
-button {
-  cursor: pointer;
-  text-decoration: none;
-  color: inherit;
-  border: 0;
-  background: none;
-  padding: 0;
-  font: inherit;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  transition:
-    background-color 0.22s,
-    border-color 0.22s;
-}
-:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 5px;
-}
-.icon {
-  width: 1.12em;
-  height: 1.1em;
-}
-.end {
-  width: 0.85em;
-  margin-left: auto;
-}
-body {
-  background: #000;
-  color: #f7f7f7;
-  -webkit-font-smoothing: antialiased;
-}
-main {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-h1 {
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.075em;
-}
-nav {
+  padding: 48px 5vw;
   display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #ffffff0e 1px, transparent 1.25px) center / 28px 28px;
 }
-nav > * {
-  text-align: left;
+
+.schematic {
   position: relative;
+  width: min(100%, 1024px);
+  display: grid;
+  grid-template-columns: 39% max(38%, 310px);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.node {
+  --radius: 32px;
+  position: relative;
+  border-radius: var(--radius);
+  background: #1d1d1d;
+  box-shadow: 0 7px 18px #00000038;
+  animation: enter 420ms ease-in-out var(--delay, 0ms) backwards;
+  transition: background-color var(--transition);
+}
+
+.node::before,
+.node::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid #ffffff44;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color var(--transition);
+}
+
+.node::after {
+  inset: 6px;
+  border-radius: calc(var(--radius) - 6px);
+  border-color: #ffffff24;
+}
+
+header {
+  display: grid;
+  justify-items: center;
+  align-content: center;
   gap: 20px;
-  isolation: isolate;
+  min-height: clamp(200px, 22vw, 260px);
+  padding: 32px 16px;
 }
-strong {
-  font-weight: 500;
+
+h1 {
+  font-size: clamp(64px, 8.4vw, 96px);
+  line-height: 1.05;
+  font-weight: 550;
   letter-spacing: -0.035em;
-  font-size: 22px;
 }
-small {
-  display: grid;
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: #a3a3a3;
-  margin-top: 3px;
-}
-.icon {
-  font-size: 26px;
-}
-.end {
-  width: 19px;
+
+p {
+  font: 460 clamp(16px, 1.8vw, 21px)/1.25 var(--mono);
   color: #aaa;
 }
 
-main {
-  padding: 9vh 0 27vh;
-  gap: 6vh;
-}
-h1 {
-  font-size: clamp(90px, 11vw, 170px);
-  font-weight: 450;
-}
 nav {
-  display: flex;
-  gap: 12px;
-}
-nav > * {
-  background: #070707;
-  border: 1px solid #303030;
-  border-radius: 60px;
-  padding: 16px 24px;
-  gap: 13px;
-}
-nav > *:hover {
-  background: #101010;
-  border-color: #383838;
-}
-strong {
-  font-size: 18px;
-  letter-spacing: -0.025em;
-}
-.icon {
-  font-size: 21px;
-}
-.end {
-  width: 16px;
-}
-small {
-  display: none;
-}
-button small {
   display: grid;
-  position: absolute;
-  top: 110%;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  color: #aeaeae;
-  font-size: 13px;
+  gap: clamp(24px, 4.5vh, 44px);
 }
-button small span {
-  grid-area: 1 / 1;
-}
-.outgoing {
-  opacity: 0;
-  animation: hint-out 220ms ease-in forwards;
-}
-.incoming {
-  animation: hint-in 260ms 55ms ease-out backwards;
-}
-@keyframes hint-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(80%);
-  }
-}
-@keyframes hint-in {
-  from {
-    opacity: 0;
-    transform: translateY(-80%);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@media (max-width: 690px) {
-  main {
-    padding: 9vh 0 23vh;
-    gap: 5vh;
-  }
 
-  nav {
-    display: grid;
-    width: min(78vw, 340px);
-  }
-  nav > * {
-    padding: 14px 24px;
-  }
-  button small {
-    position: static;
-    text-align: left;
-    margin-top: 0;
-    font-size: 12px;
-  }
-  h1 {
-    font-size: 23vw;
-  }
+nav .node {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(14px, 1.8vw, 22px);
+  padding: 24px clamp(26px, 3vw, 36px);
+  min-height: clamp(108px, 11vw, 128px);
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+  border: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+
+strong {
+  font-size: clamp(21px, 2.1vw, 25px);
+  line-height: 1.2;
+  font-weight: 550;
+  letter-spacing: -0.035em;
 }
-canvas {
+
+small {
+  display: block;
+  margin-top: 5px;
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-weight: 400;
+  line-height: 1.4;
+  color: #aaa;
+  letter-spacing: -0.015em;
+  transition: color var(--transition);
+}
+
+small span {
+  display: block;
+  animation: enter 200ms ease-in-out;
+}
+
+.icon {
+  width: clamp(30px, 3vw, 36px);
+  transition: color var(--transition);
+}
+
+.end {
+  width: 21px;
+  color: #818181;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.end:not(.icon) {
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.github, .wire:nth-child(1) {
+  --delay: 180ms;
+  --accent: #6ba8e5;
+  --stroke: #3a5a7a;
+  --surface: #18212a;
+}
+
+.discord, .wire:nth-child(2) {
+  --delay: 260ms;
+  --accent: #fafafa;
+  --stroke: #666;
+  --surface: #242424;
+}
+
+.copied, .schematic:has(.copied) .wire:nth-child(2) {
+  --accent: #6bc99a;
+  --stroke: #386951;
+  --surface: #18241e;
+}
+
+.support, .wire:nth-child(3) {
+  --delay: 340ms;
+  --accent: #e56b6f;
+  --stroke: #7a3c3f;
+  --surface: #271a1b;
+}
+
+nav .node:is(:hover, :focus-visible, .copied) {
+  background: var(--surface);
+}
+
+nav .node:is(:hover, :focus-visible, .copied)::before {
+  border-color: var(--accent);
+}
+
+nav .node:is(:hover, :focus-visible, .copied)::after {
+  border-color: var(--stroke);
+}
+
+nav .node:is(:hover, :focus-visible, .copied) svg,
+.copied small {
+  color: var(--accent);
+}
+
+a:is(:hover, :focus-visible) .end {
+  transform: translate(2px, -2px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.wires {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: -1;
-  mask-image: linear-gradient(black 82%, #0003 95%, transparent);
+  overflow: visible;
+}
+
+.wire {
+  color: #aaa;
+  animation: connect 360ms ease-in-out var(--delay) backwards;
+  transition: color var(--transition);
+}
+
+.sheath {
+  stroke: var(--wire-color, #ffffff55);
+  transition: stroke var(--transition);
+}
+
+.signal {
+  fill: var(--accent);
+  opacity: var(--visible, 0);
+  filter: drop-shadow(0 0 3px #ffffff38);
+  animation: travel 1450ms ease-in-out infinite var(--running, paused);
+  transition: opacity var(--transition), fill var(--transition);
+}
+
+.schematic:has(.github:is(:hover, :focus-visible)) .wire:nth-child(1),
+.schematic:has(.discord:is(:hover, :focus-visible, .copied)) .wire:nth-child(2),
+.schematic:has(.support:is(:hover, :focus-visible)) .wire:nth-child(3) {
+  --wire-color: var(--stroke);
+  --running: running;
+  --visible: 1;
+  color: var(--accent);
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes connect {
+  from { opacity: 0; }
+}
+
+@keyframes travel {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@media (max-width: 720px) {
+  main { padding: 32px 5vw; }
+
+  .schematic {
+    grid-template-columns: 100%;
+    width: min(100%, 420px);
+    padding-left: 48px;
+    gap: 30px;
+  }
+
+  .node { --radius: 26px; }
+
+  header {
+    min-height: 172px;
+    gap: 12px;
+    padding: 24px 12px;
+  }
+
+  h1 { font-size: clamp(48px, 16vw, 76px); }
+  nav { gap: 18px; }
+
+  nav .node {
+    padding: 18px clamp(20px, 6.5vw, 30px);
+    gap: clamp(12px, 4vw, 18px);
+    min-height: 100px;
+  }
+
+  .icon { width: 28px; }
+  .end { width: 18px; }
+  strong { font-size: 20px; }
+  small { font-size: clamp(12px, 3.5vw, 14px); }
+}
+
+@media (max-width: 360px) {
+  nav .node {
+    padding-inline: 18px;
+    gap: 10px;
+  }
+  .icon { width: 23px; }
+  .end { width: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .signal { display: none; }
+  a:is(:hover, :focus-visible) .end { transform: none; }
 }
